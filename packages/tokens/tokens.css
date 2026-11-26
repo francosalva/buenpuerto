@@ -1,0 +1,14 @@
+/*
+ * Design tokens — Buen Puerto · Estudio Digital
+ * Tailwind 4: cada variable de @theme genera utilidades (bg-paper, text-ink, font-display).
+ * Se completan en el Paso 2: escala tipográfica, espaciado, radios y sombras.
+ */
+@theme {
+  --color-ink: #14110f;
+  --color-paper: #f6f1e7;
+  --color-brass: #b8894a;
+  --color-muted: #4a463f;
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: ui-serif, Georgia, "Times New Roman", serif;
+}

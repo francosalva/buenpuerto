@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+.wrangler/
+_originals/
+playwright-report/
+test-results/
+.DS_Store
+Thumbs.db
