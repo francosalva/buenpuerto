@@ -13,5 +13,8 @@
     "dev": "npm run dev --workspace sites/demo-barberia-norte",
     "build": "npm run build --workspace sites/demo-barberia-norte",
     "preview": "npm run preview --workspace sites/demo-barberia-norte"
+  },
+  "devDependencies": {
+    "wrangler": "^4.168.0"
   }
 }
