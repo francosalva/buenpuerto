@@ -1,0 +1,64 @@
+---
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'secondary' | 'ghost';
+  tone?: 'light' | 'dark';
+  size?: 'md' | 'lg';
+  type?: 'button' | 'submit';
+  external?: boolean;
+  class?: string;
+}
+
+const {
+  href,
+  variant = 'primary',
+  tone = 'light',
+  size = 'md',
+  type = 'button',
+  external = false,
+  class: className = '',
+} = Astro.props;
+
+// El anillo de foco se dibuja FUERA del botón, sobre el fondo de la sección.
+// Por eso depende del tono: brass-deep sobre claro (5.45–6.16:1) y brass sobre oscuro (5.10:1).
+// WCAG 1.4.11 pide 3:1 para indicadores de foco y bordes de controles.
+const base = [
+  'inline-flex items-center justify-center gap-2 font-sans font-semibold tracking-wide transition-colors duration-200',
+  'focus-visible:outline-2 focus-visible:outline-offset-2',
+  tone === 'dark' ? 'focus-visible:outline-brass' : 'focus-visible:outline-brass-deep',
+].join(' ');
+
+const variants = {
+  primary: 'bg-brass-deep text-paper hover:bg-ink',
+  secondary:
+    tone === 'dark'
+      ? 'border border-paper/55 text-paper hover:border-paper hover:bg-paper hover:text-ink'
+      : 'border border-ink/60 text-ink hover:border-ink hover:bg-ink hover:text-paper',
+  ghost:
+    tone === 'dark'
+      ? 'text-paper underline decoration-brass decoration-2 underline-offset-4 hover:text-brass'
+      : 'text-ink underline decoration-brass decoration-2 underline-offset-4 hover:text-brass-deep',
+};
+
+const sizes = {
+  md: 'px-5 py-3 text-sm',
+  lg: 'px-7 py-4 text-base',
+};
+
+const classes = [base, variants[variant], sizes[size], className];
+---
+
+{href ? (
+  <a
+    href={href}
+    class:list={classes}
+    target={external ? '_blank' : undefined}
+    rel={external ? 'noopener noreferrer' : undefined}
+  >
+    <slot />
+  </a>
+) : (
+  <button type={type} class:list={classes}>
+    <slot />
+  </button>
+)}

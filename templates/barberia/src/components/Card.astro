@@ -1,0 +1,18 @@
+---
+interface Props {
+  tone?: 'paper' | 'sand' | 'ink';
+  class?: string;
+}
+
+const { tone = 'paper', class: className = '' } = Astro.props;
+
+const tones = {
+  paper: 'border-line bg-paper text-ink',
+  sand: 'border-line bg-sand text-ink',
+  ink: 'border-paper/15 bg-ink text-paper',
+};
+---
+
+<div class:list={['rounded-card border p-6 sm:p-8', tones[tone], className]}>
+  <slot />
+</div>

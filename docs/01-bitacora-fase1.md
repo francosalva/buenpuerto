@@ -17,13 +17,17 @@ Objetivo: **0 USD**. Nada de dominio, Claude Pro, APIs pagas ni servicios con ta
 | 26/11/2026 | Repo público | Actions ilimitados, 0 USD |
 | 26/11/2026 | Versiones exactas, sin `^` | Un minor nuevo no puede romper el build a mitad de semana |
 | 26/11/2026 | Pages clásico con `--force` en vez de la delegación a Workers | Mantiene `*.pages.dev` y evita configurar `workers.dev`; revisar migración en Fase 4 |
+| 26/11/2026 | Sin adapter de Cloudflare: el build es 100 % estático | Un adapter convierte el sitio en Worker y agrega superficie de falla sin darnos nada a cambio |
+| 26/11/2026 | Fuentes self-hosted con `@fontsource-variable` (Inter + Fraunces) | 0 USD, sin pedidos a Google, sin salto de layout; el navegador baja solo el subset latino |
+| 26/11/2026 | Gate local `npm run ship` mientras GitHub Actions está bloqueado | Contraste + build obligatorios antes del deploy; nada se publica si un chequeo falla |
 
 ## Tiempo
 
 | Fecha | Paso | Inicio | Fin | Horas | Notas |
 |---|---|---|---|---|---|
 | 26/11/2026 | Paso 1a — scaffold local | — | — | — | Completado: build verde, tokens generados. Falta medir horas reales |
-| 26/11/2026 | Paso 1b — deploy vacío | — | — | — | Publicado: https://demo-barberia-norte.pages.dev (200, CSS con tokens) |
+| 26/11/2026 | Paso 1b — deploy vacío | 19:01 | 19:05 | 0,1 h | Publicado: https://demo-barberia-norte.pages.dev (200, CSS con tokens) |
+| 26/11/2026 | Paso 2 — tokens + componentes base | 19:06 | 19:20 | 0,25 h | 6 componentes, kitchen-sink en producción, gate local probado (positivo y negativo) |
 
 ## Incidentes
 
@@ -31,6 +35,8 @@ Objetivo: **0 USD**. Nada de dominio, Claude Pro, APIs pagas ni servicios con ta
 |---|---|---|
 | 26/11/2026 | GitHub Actions no arranca: `The job was not started because your account is locked due to a billing issue` | Pendiente: revisar `github.com/settings/billing`. Plan B: gate local (`npm run ship`) |
 | 26/11/2026 | wrangler tomaba el `name` del `package.json` (`@buenpuerto/...`) y lo rechazaba | Se agregó `wrangler.jsonc` con `name` válido |
+| 26/11/2026 | wrangler/astro agregó solo `@astrojs/cloudflare`, el script `generate-types` y `worker-configuration.d.ts`, convirtiendo el build en Worker | Se revirtió `package.json`, `astro.config.mjs` y `tsconfig.json`; el build volvió a `output: static` |
+| 26/11/2026 | GitHub Actions sigue bloqueado por billing | Gate local activo; CI queda escrito y se reactiva sin tocar código |
 
 ## Pendientes
 
@@ -39,5 +45,9 @@ Objetivo: **0 USD**. Nada de dominio, Claude Pro, APIs pagas ni servicios con ta
 - [x] Repo creado y primer push: `github.com/francosalva/buenpuerto`
 - [x] Proyecto Pages `demo-barberia-norte` creado y deploy publicado: https://demo-barberia-norte.pages.dev
 - [x] Repo público confirmado (creado público)
-- [ ] Elegir fuentes OFL definitivas (Paso 2/4)
+- [x] Elegir fuentes OFL definitivas: Inter + Fraunces, self-hosted (Paso 2)
+- [x] Gate local probado: token de contraste roto → deploy cancelado; token restaurado → deploy publicado
 - [ ] Definir dirección de arte y nombre final de la marca ficticia
+- [ ] Revisar responsive real en móvil (Playwright con viewport 390 px en Paso 5)
+- [ ] Borrar `/kitchen-sink/` al cerrar la fase
+- [ ] Reactivar GitHub Actions cuando se destrabe el billing (cargar `CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID`)

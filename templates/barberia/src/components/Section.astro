@@ -1,0 +1,27 @@
+---
+interface Props {
+  id?: string;
+  tone?: 'paper' | 'sand' | 'ink' | 'pine';
+  spacing?: 'tight' | 'normal' | 'loose';
+  class?: string;
+}
+
+const { id, tone = 'paper', spacing = 'normal', class: className = '' } = Astro.props;
+
+const tones = {
+  paper: 'bg-paper text-ink',
+  sand: 'bg-sand text-ink',
+  ink: 'bg-ink text-paper',
+  pine: 'bg-pine text-paper',
+};
+
+const spacings = {
+  tight: 'py-12 sm:py-16',
+  normal: 'py-20 sm:py-28',
+  loose: 'py-24 sm:py-36',
+};
+---
+
+<section id={id} class:list={[tones[tone], spacings[spacing], 'scroll-mt-20', className]}>
+  <slot />
+</section>

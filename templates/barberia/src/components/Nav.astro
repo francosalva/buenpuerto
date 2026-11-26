@@ -1,0 +1,57 @@
+---
+import Container from './Container.astro';
+import Button from './Button.astro';
+
+interface NavLink {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  brand: string;
+  links: NavLink[];
+  cta?: NavLink;
+}
+
+const { brand, links, cta } = Astro.props;
+---
+
+<header class="sticky top-0 z-50 border-b border-line/70 bg-paper/95 backdrop-blur">
+  <Container class="flex h-16 items-center justify-between gap-6">
+    <a href="#inicio" class="font-display text-lg font-semibold tracking-tight">{brand}</a>
+
+    <nav class="hidden items-center gap-7 md:flex" aria-label="Principal">
+      {links.map((link) => (
+        <a href={link.href} class="text-sm text-muted transition-colors hover:text-ink">
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    {cta && (
+      <div class="hidden md:block">
+        <Button href={cta.href}>{cta.label}</Button>
+      </div>
+    )}
+
+    <details class="relative md:hidden">
+      <summary
+        class="cursor-pointer list-none border border-ink/60 px-3 py-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass-deep [&::-webkit-details-marker]:hidden"
+      >
+        Menú
+      </summary>
+      <div class="absolute right-0 mt-2 flex w-56 flex-col gap-1 border border-line bg-paper p-4 shadow-card">
+        {links.map((link) => (
+          <a href={link.href} class="px-2 py-2 text-sm text-muted hover:text-ink">
+            {link.label}
+          </a>
+        ))}
+        {cta && (
+          <Button href={cta.href} class="mt-2">
+            {cta.label}
+          </Button>
+        )}
+      </div>
+    </details>
+  </Container>
+</header>

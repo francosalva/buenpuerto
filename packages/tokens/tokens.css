@@ -1,14 +1,42 @@
 /*
  * Design tokens — Buen Puerto · Estudio Digital
  * Tailwind 4: cada variable de @theme genera utilidades (bg-paper, text-ink, font-display).
- * Se completan en el Paso 2: escala tipográfica, espaciado, radios y sombras.
+ * Espaciado: se usa la escala nativa de Tailwind (0.25rem por unidad). No se sobreescribe.
+ * Contraste: `npm run contrast` valida los pares de texto antes de cada deploy.
  */
 @theme {
+  /* Superficies y texto */
   --color-ink: #14110f;
-  --color-paper: #f6f1e7;
-  --color-brass: #b8894a;
-  --color-muted: #4a463f;
+  --color-paper: #f7f2e8;
+  --color-sand: #ede4d4;
+  --color-line: #d9cfbe;
+  --color-muted: #55504a;
 
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-display: ui-serif, Georgia, "Times New Roman", serif;
+  /* Acentos */
+  --color-brass: #b07a3c;
+  --color-brass-deep: #7a5222;
+  --color-pine: #22322c;
+
+  /* Tipografía */
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Fraunces Variable", ui-serif, Georgia, "Times New Roman", serif;
+
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--line-height: 1;
+  --text-eyebrow--letter-spacing: 0.18em;
+
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.65;
+
+  --text-display: clamp(2.75rem, 7vw, 5rem);
+  --text-display--line-height: 0.98;
+  --text-display--letter-spacing: -0.02em;
+
+  --text-title: clamp(2rem, 4vw, 3rem);
+  --text-title--line-height: 1.05;
+  --text-title--letter-spacing: -0.015em;
+
+  /* Bordes y sombras */
+  --radius-card: 2px;
+  --shadow-card: 0 1px 2px 0 rgb(20 17 15 / 0.08);
 }

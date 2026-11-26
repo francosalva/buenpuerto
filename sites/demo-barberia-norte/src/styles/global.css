@@ -1,2 +1,6 @@
 @import "tailwindcss";
+@import "@fontsource-variable/inter/index.css";
+@import "@fontsource-variable/fraunces/index.css";
 @import "../../../../packages/tokens/tokens.css";
+
+@source "../../../../templates";
