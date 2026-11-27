@@ -17,6 +17,7 @@
     "ship": "node scripts/ship.mjs"
   },
   "devDependencies": {
+    "@playwright/test": "1.65.1",
     "wrangler": "^4.168.0"
   }
 }

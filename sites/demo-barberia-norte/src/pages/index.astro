@@ -10,7 +10,7 @@ import Footer from '@template/components/Footer.astro';
 import { site, whatsappUrl } from '../config';
 import fotoLocal from '../assets/fotos/local-interior.jpg';
 import fotoCorte from '../assets/fotos/corte-tijera.jpg';
-import fotoNavaja from '../assets/fotos/navaja.jpg';
+import fotoDetalle from '../assets/fotos/detalle-corte.jpg';
 import fotoHerramientas from '../assets/fotos/herramientas.jpg';
 
 const navLinks = [
@@ -78,12 +78,12 @@ const fotos = [
   },
   {
     src: fotoCorte,
-    alt: 'Dos barberos cortando el pelo a tijera',
+    alt: 'Corte a tijera y máquina sobre un degradado',
     span: 'lg:col-span-5',
   },
   {
-    src: fotoNavaja,
-    alt: 'Afeitado con navaja y toalla caliente',
+    src: fotoDetalle,
+    alt: 'Detalle de corte: peine y máquina en la nuca',
     span: 'lg:col-span-5',
   },
   {
@@ -278,7 +278,7 @@ const footerColumns = [
           <p class="text-eyebrow font-semibold uppercase text-brass-deep">Galería</p>
           <h2 class="mt-4 font-display text-title">El oficio, de cerca</h2>
           <p class="mt-4 max-w-prose text-muted">
-            Tijera, navaja y el salón. Sin poses ni filtros de más.
+            Tijera, máquina y el salón. Sin poses ni filtros de más.
           </p>
 
           <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-12">
@@ -293,7 +293,7 @@ const footerColumns = [
                   quality={80}
                   loading="lazy"
                   decoding="async"
-                  class="aspect-[4/3] w-full rounded-card object-cover"
+                  class="h-64 w-full rounded-card object-cover sm:h-72 lg:h-80"
                 />
               </figure>
             ))}

@@ -10,7 +10,10 @@ reemplazan por fotos propias del local.
 
 | Archivo | Qué muestra | Original |
 |---|---|---|
-| `local-interior.jpg` | Salón con sillones y espejos | https://unsplash.com/photos/an-empty-barbershop-interior-with-several-chairs-and-mirrors-AXurvQTtO3Y |
-| `corte-tijera.jpg` | Dos barberos cortando a tijera | https://unsplash.com/photos/barbers-cutting-hair-in-a-modern-salon-BX8OTlmHOaI |
-| `navaja.jpg` | Afeitado con navaja | https://unsplash.com/photos/barber-trimming-hair-with-straight-razor-1Pmp9uxK8X8 |
-| `herramientas.jpg` | Máquinas, tijeras y productos | https://unsplash.com/photos/hair-clippers-and-grooming-tools-MNu0n-3BIKs |
+| `local-interior.jpg` | Salón con sillones, espejos y luz cálida | https://unsplash.com/photos/luxurious-barber-chairs-and-sinks-in-a-dimly-lit-salon-fa0DqQ91dWU |
+| `corte-tijera.jpg` | Corte a tijera sobre un degradado | https://unsplash.com/photos/a-man-cutting-another-mans-hair-with-a-pair-of-scissors-tgPrIYnW3g4 |
+| `detalle-corte.jpg` | Detalle de peine y máquina en la nuca | https://unsplash.com/photos/barber-trimming-hair-with-straight-razor-1Pmp9uxK8X8 |
+| `herramientas.jpg` | Máquinas, tijeras y productos sobre una mesa | https://unsplash.com/photos/hair-clippers-and-grooming-tools-MNu0n-3BIKs |
+
+> Nota: la foto `detalle-corte.jpg` muestra un peine, no una navaja. El archivo se renombró
+> para que el nombre coincida con lo que se ve y con el texto alternativo.
