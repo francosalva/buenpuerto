@@ -36,6 +36,7 @@ Objetivo: **0 USD**. Nada de dominio, Claude Pro, APIs pagas ni servicios con ta
 | 26/11/2026 | Paso 4 — fotos y secciones faltantes | 22:10 | 22:25 | 0,25 h | Galería con 4 fotos, testimonios y FAQ; 16 variantes webp generadas |
 | 26/11/2026 | Paso 4b — corrección de galería | 22:25 | 22:34 | 0,15 h | Fotos alineadas a altura fija; se reemplazaron 2 fotos con marcas ajenas |
 | 26/11/2026 | Paso 5a — QA estático | 22:34 | 22:40 | 0,1 h | `html-validate`, placeholders y links con anclas dentro del gate |
+| 26/11/2026 | Paso 5b — QA de navegador | 22:40 | 22:44 | 0,1 h | Playwright + axe en 360/768/1440: consola, overflow, imágenes y accesibilidad |
 
 ## Incidentes
 
@@ -48,6 +49,7 @@ Objetivo: **0 USD**. Nada de dominio, Claude Pro, APIs pagas ni servicios con ta
 | 26/11/2026 | Unsplash bloquea la API interna y el scraping (`Checking your browser`) | Se abrió la búsqueda en el navegador real y se extrajeron las URLs desde el DOM; las fotos se descargaron al repo |
 | 26/11/2026 | `linkinator` no valida anclas (`#seccion`) | Se agregó un chequeo propio contra los `id`; encontró 19 anclas rotas en `kitchen-sink` y 1 rota a propósito en la prueba negativa |
 | 26/11/2026 | `html-validate` rechazaba los teléfonos con espacios normales | `phoneDisplay` usa espacios no separables; el número ya no se corta en dos líneas |
+| 26/11/2026 | `axe` falla si la página se crea con `browser.newPage()` | Se usa `browser.newContext()` por viewport; el chequeo se validó inyectando una imagen sin `alt` |
 
 ## Pendientes
 
@@ -62,7 +64,7 @@ Objetivo: **0 USD**. Nada de dominio, Claude Pro, APIs pagas ni servicios con ta
 - [x] Secciones del plan §20.1 que faltan: galería, testimonios, FAQ (Paso 4)
 - [x] Fotos con licencia (Unsplash) para la galería, guardadas en el repo (Paso 4)
 - [ ] Si el dueño pasa fotos propias: reemplazar `src/assets/fotos/` y actualizar `CREDITOS.md`
-- [ ] Pipeline de QA completo: falta Playwright (consola, responsive, `axe`) y Lighthouse CI (Paso 5b/5c)
-- [ ] Revisar responsive real en móvil (Playwright con viewport 390 px en Paso 5)
+- [ ] Pipeline de QA completo: falta Lighthouse CI con umbrales (Paso 5c)
+- [x] Revisar responsive real en móvil (Playwright 360 px: sin scroll horizontal)
 - [x] Borrar `/kitchen-sink/` (se eliminó en Paso 5a)
 - [ ] Reactivar GitHub Actions cuando se destrabe el billing (cargar `CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID`)

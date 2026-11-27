@@ -17,10 +17,12 @@
     "qa:html": "html-validate \"sites/demo-barberia-norte/dist/**/*.html\"",
     "qa:placeholders": "node scripts/check-placeholders.mjs",
     "qa:links": "node scripts/check-links.mjs",
-    "qa": "npm run qa:html && npm run qa:placeholders && npm run qa:links",
+    "qa:browser": "node scripts/check-browser.mjs",
+    "qa": "npm run qa:html && npm run qa:placeholders && npm run qa:links && npm run qa:browser",
     "ship": "node scripts/ship.mjs"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
     "@playwright/test": "1.65.1",
     "html-validate": "11.23.0",
     "linkinator": "8.1.0",
