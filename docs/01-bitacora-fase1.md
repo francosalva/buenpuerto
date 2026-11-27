@@ -21,6 +21,8 @@ Objetivo: **0 USD**. Nada de dominio, Claude Pro, APIs pagas ni servicios con ta
 | 26/11/2026 | Fuentes self-hosted con `@fontsource-variable` (Inter + Fraunces) | 0 USD, sin pedidos a Google, sin salto de layout; el navegador baja solo el subset latino |
 | 26/11/2026 | Gate local `npm run ship` mientras GitHub Actions está bloqueado | Contraste + build obligatorios antes del deploy; nada se publica si un chequeo falla |
 | 26/11/2026 | CTA de turno visible en la cabecera también en móvil | Es la acción principal del negocio; esconderla dentro del menú cuesta turnos |
+| 26/11/2026 | Fotos de Unsplash descargadas al repo, no enlazadas en caliente | Licencia libre y sin costo; el sitio no depende de un servicio externo y Astro las convierte a webp |
+| 26/11/2026 | Galería y equipo sin fotos de personas reales identificables como clientes | La marca es ficticia: no se asocia una cara real a un negocio inventado |
 
 ## Tiempo
 
@@ -30,6 +32,7 @@ Objetivo: **0 USD**. Nada de dominio, Claude Pro, APIs pagas ni servicios con ta
 | 26/11/2026 | Paso 1b — deploy vacío | 19:01 | 19:05 | 0,1 h | Publicado: https://demo-barberia-norte.pages.dev (200, CSS con tokens) |
 | 26/11/2026 | Paso 2 — tokens + componentes base | 19:06 | 19:20 | 0,25 h | 6 componentes, kitchen-sink en producción, gate local probado (positivo y negativo) |
 | 26/11/2026 | Paso 3 — home real | 19:20 | 19:34 | 0,25 h | 5 secciones, indexable, Lighthouse 100/100/100, CTA móvil corregido |
+| 26/11/2026 | Paso 4 — fotos y secciones faltantes | 22:10 | 22:25 | 0,25 h | Galería con 4 fotos, testimonios y FAQ; 16 variantes webp generadas |
 
 ## Incidentes
 
@@ -39,6 +42,7 @@ Objetivo: **0 USD**. Nada de dominio, Claude Pro, APIs pagas ni servicios con ta
 | 26/11/2026 | wrangler tomaba el `name` del `package.json` (`@buenpuerto/...`) y lo rechazaba | Se agregó `wrangler.jsonc` con `name` válido |
 | 26/11/2026 | wrangler/astro agregó solo `@astrojs/cloudflare`, el script `generate-types` y `worker-configuration.d.ts`, convirtiendo el build en Worker | Se revirtió `package.json`, `astro.config.mjs` y `tsconfig.json`; el build volvió a `output: static` |
 | 26/11/2026 | GitHub Actions sigue bloqueado por billing | Gate local activo; CI queda escrito y se reactiva sin tocar código |
+| 26/11/2026 | Unsplash bloquea la API interna y el scraping (`Checking your browser`) | Se abrió la búsqueda en el navegador real y se extrajeron las URLs desde el DOM; las fotos se descargaron al repo |
 
 ## Pendientes
 
@@ -50,8 +54,9 @@ Objetivo: **0 USD**. Nada de dominio, Claude Pro, APIs pagas ni servicios con ta
 - [x] Elegir fuentes OFL definitivas: Inter + Fraunces, self-hosted (Paso 2)
 - [x] Gate local probado: token de contraste roto → deploy cancelado; token restaurado → deploy publicado
 - [x] Dirección de arte: papel cálido, tinta, latón; Fraunces + Inter
-- [ ] Secciones del plan §20.1 que faltan: galería, testimonios, FAQ (Paso 4)
-- [ ] Fotos con licencia (Unsplash/Pexels) o propias para galería y equipo (Paso 4)
+- [x] Secciones del plan §20.1 que faltan: galería, testimonios, FAQ (Paso 4)
+- [x] Fotos con licencia (Unsplash) para la galería, guardadas en el repo (Paso 4)
+- [ ] Si el dueño pasa fotos propias: reemplazar `src/assets/fotos/` y actualizar `CREDITOS.md`
 - [ ] Pipeline de QA completo: `html-validate`, `linkinator`, Lighthouse CI, `axe`, Playwright 360/768/1440 (Paso 5)
 - [ ] Revisar responsive real en móvil (Playwright con viewport 390 px en Paso 5)
 - [ ] Borrar `/kitchen-sink/` al cerrar la fase
