@@ -23,6 +23,7 @@ Objetivo: **0 USD**. Nada de dominio, Claude Pro, APIs pagas ni servicios con ta
 | 26/11/2026 | CTA de turno visible en la cabecera también en móvil | Es la acción principal del negocio; esconderla dentro del menú cuesta turnos |
 | 26/11/2026 | Fotos de Unsplash descargadas al repo, no enlazadas en caliente | Licencia libre y sin costo; el sitio no depende de un servicio externo y Astro las convierte a webp |
 | 26/11/2026 | Galería y equipo sin fotos de personas reales identificables como clientes | La marca es ficticia: no se asocia una cara real a un negocio inventado |
+| 26/11/2026 | Se elimina la página `kitchen-sink` al empezar el QA | Tenía 19 anclas rotas y ya cumplió su función; la home real la reemplaza como catálogo |
 
 ## Tiempo
 
@@ -33,6 +34,8 @@ Objetivo: **0 USD**. Nada de dominio, Claude Pro, APIs pagas ni servicios con ta
 | 26/11/2026 | Paso 2 — tokens + componentes base | 19:06 | 19:20 | 0,25 h | 6 componentes, kitchen-sink en producción, gate local probado (positivo y negativo) |
 | 26/11/2026 | Paso 3 — home real | 19:20 | 19:34 | 0,25 h | 5 secciones, indexable, Lighthouse 100/100/100, CTA móvil corregido |
 | 26/11/2026 | Paso 4 — fotos y secciones faltantes | 22:10 | 22:25 | 0,25 h | Galería con 4 fotos, testimonios y FAQ; 16 variantes webp generadas |
+| 26/11/2026 | Paso 4b — corrección de galería | 22:25 | 22:34 | 0,15 h | Fotos alineadas a altura fija; se reemplazaron 2 fotos con marcas ajenas |
+| 26/11/2026 | Paso 5a — QA estático | 22:34 | 22:40 | 0,1 h | `html-validate`, placeholders y links con anclas dentro del gate |
 
 ## Incidentes
 
@@ -43,6 +46,8 @@ Objetivo: **0 USD**. Nada de dominio, Claude Pro, APIs pagas ni servicios con ta
 | 26/11/2026 | wrangler/astro agregó solo `@astrojs/cloudflare`, el script `generate-types` y `worker-configuration.d.ts`, convirtiendo el build en Worker | Se revirtió `package.json`, `astro.config.mjs` y `tsconfig.json`; el build volvió a `output: static` |
 | 26/11/2026 | GitHub Actions sigue bloqueado por billing | Gate local activo; CI queda escrito y se reactiva sin tocar código |
 | 26/11/2026 | Unsplash bloquea la API interna y el scraping (`Checking your browser`) | Se abrió la búsqueda en el navegador real y se extrajeron las URLs desde el DOM; las fotos se descargaron al repo |
+| 26/11/2026 | `linkinator` no valida anclas (`#seccion`) | Se agregó un chequeo propio contra los `id`; encontró 19 anclas rotas en `kitchen-sink` y 1 rota a propósito en la prueba negativa |
+| 26/11/2026 | `html-validate` rechazaba los teléfonos con espacios normales | `phoneDisplay` usa espacios no separables; el número ya no se corta en dos líneas |
 
 ## Pendientes
 
@@ -57,7 +62,7 @@ Objetivo: **0 USD**. Nada de dominio, Claude Pro, APIs pagas ni servicios con ta
 - [x] Secciones del plan §20.1 que faltan: galería, testimonios, FAQ (Paso 4)
 - [x] Fotos con licencia (Unsplash) para la galería, guardadas en el repo (Paso 4)
 - [ ] Si el dueño pasa fotos propias: reemplazar `src/assets/fotos/` y actualizar `CREDITOS.md`
-- [ ] Pipeline de QA completo: `html-validate`, `linkinator`, Lighthouse CI, `axe`, Playwright 360/768/1440 (Paso 5)
+- [ ] Pipeline de QA completo: falta Playwright (consola, responsive, `axe`) y Lighthouse CI (Paso 5b/5c)
 - [ ] Revisar responsive real en móvil (Playwright con viewport 390 px en Paso 5)
-- [ ] Borrar `/kitchen-sink/` al cerrar la fase
+- [x] Borrar `/kitchen-sink/` (se eliminó en Paso 5a)
 - [ ] Reactivar GitHub Actions cuando se destrabe el billing (cargar `CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID`)

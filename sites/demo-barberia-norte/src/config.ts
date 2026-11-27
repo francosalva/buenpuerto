@@ -12,7 +12,8 @@ export const site = {
   addressShort: 'San Martín 1234',
 
   // Número ficticio. Se reemplaza por el del cliente al publicar.
-  phoneDisplay: '+54 342 555 0100',
+  // Los espacios son no separables para que el teléfono no se corte en dos líneas.
+  phoneDisplay: '+54\u00A0342\u00A0555\u00A00100',
   phoneRaw: '+543425550100',
   whatsapp: '5493425550100',
 

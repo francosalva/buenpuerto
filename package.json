@@ -14,10 +14,16 @@
     "build": "npm run build --workspace sites/demo-barberia-norte",
     "preview": "npm run preview --workspace sites/demo-barberia-norte",
     "contrast": "node scripts/check-contrast.mjs",
+    "qa:html": "html-validate \"sites/demo-barberia-norte/dist/**/*.html\"",
+    "qa:placeholders": "node scripts/check-placeholders.mjs",
+    "qa:links": "node scripts/check-links.mjs",
+    "qa": "npm run qa:html && npm run qa:placeholders && npm run qa:links",
     "ship": "node scripts/ship.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.65.1",
+    "html-validate": "11.23.0",
+    "linkinator": "8.1.0",
     "wrangler": "^4.168.0"
   }
 }

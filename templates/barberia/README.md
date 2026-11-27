@@ -36,6 +36,6 @@ plantilla, se duplica esta carpeta y se cambia el alias del sitio.
 
 ## Verificación
 
-`npm run ship` corre contraste + build y solo entonces publica. La página
-`/kitchen-sink/` muestra todos los componentes aislados; lleva `noindex` y se borra al
-cerrar la fase.
+`npm run ship` corre contraste + build + QA (HTML válido, enlaces y anclas, placeholders) y
+solo entonces publica. La home real es el catálogo de componentes: si un componente cambia,
+se verifica ahí mismo.

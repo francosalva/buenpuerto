@@ -13,7 +13,8 @@ function run(command, cwd = root) {
 try {
   run('npm run contrast');
   run('npm run build');
-  // Paso 5: acá entra `npm run qa` completo antes del deploy.
+  run('npm run qa');
+  // Paso 5: acá se suman Playwright, axe y Lighthouse.
   run(
     'npx wrangler pages deploy ./dist --project-name demo-barberia-norte --branch main --commit-dirty=true',
     site,
