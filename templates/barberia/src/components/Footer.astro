@@ -4,6 +4,7 @@ import Container from './Container.astro';
 interface NavLink {
   label: string;
   href: string;
+  external?: boolean;
 }
 
 interface FooterColumn {
@@ -36,7 +37,12 @@ const { brand, tagline, columns, legal, note } = Astro.props;
           <ul class="space-y-2">
             {column.links.map((link) => (
               <li>
-                <a href={link.href} class="text-sm text-paper/75 transition-colors hover:text-paper">
+                <a
+                  href={link.href}
+                  class="text-sm text-paper/75 transition-colors hover:text-paper"
+                  target={link.external ? '_blank' : undefined}
+                  rel={link.external ? 'noopener noreferrer' : undefined}
+                >
                   {link.label}
                 </a>
               </li>

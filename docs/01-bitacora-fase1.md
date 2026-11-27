@@ -20,6 +20,7 @@ Objetivo: **0 USD**. Nada de dominio, Claude Pro, APIs pagas ni servicios con ta
 | 26/11/2026 | Sin adapter de Cloudflare: el build es 100 % estático | Un adapter convierte el sitio en Worker y agrega superficie de falla sin darnos nada a cambio |
 | 26/11/2026 | Fuentes self-hosted con `@fontsource-variable` (Inter + Fraunces) | 0 USD, sin pedidos a Google, sin salto de layout; el navegador baja solo el subset latino |
 | 26/11/2026 | Gate local `npm run ship` mientras GitHub Actions está bloqueado | Contraste + build obligatorios antes del deploy; nada se publica si un chequeo falla |
+| 26/11/2026 | CTA de turno visible en la cabecera también en móvil | Es la acción principal del negocio; esconderla dentro del menú cuesta turnos |
 
 ## Tiempo
 
@@ -28,6 +29,7 @@ Objetivo: **0 USD**. Nada de dominio, Claude Pro, APIs pagas ni servicios con ta
 | 26/11/2026 | Paso 1a — scaffold local | — | — | — | Completado: build verde, tokens generados. Falta medir horas reales |
 | 26/11/2026 | Paso 1b — deploy vacío | 19:01 | 19:05 | 0,1 h | Publicado: https://demo-barberia-norte.pages.dev (200, CSS con tokens) |
 | 26/11/2026 | Paso 2 — tokens + componentes base | 19:06 | 19:20 | 0,25 h | 6 componentes, kitchen-sink en producción, gate local probado (positivo y negativo) |
+| 26/11/2026 | Paso 3 — home real | 19:20 | 19:34 | 0,25 h | 5 secciones, indexable, Lighthouse 100/100/100, CTA móvil corregido |
 
 ## Incidentes
 
@@ -40,14 +42,17 @@ Objetivo: **0 USD**. Nada de dominio, Claude Pro, APIs pagas ni servicios con ta
 
 ## Pendientes
 
-- [ ] Quitar `noindex` del placeholder al terminar el Paso 3
+- [x] Quitar `noindex` del placeholder al terminar el Paso 3 (la home ya es indexable)
 - [x] Cuenta Cloudflare creada y wrangler autorizado
 - [x] Repo creado y primer push: `github.com/francosalva/buenpuerto`
 - [x] Proyecto Pages `demo-barberia-norte` creado y deploy publicado: https://demo-barberia-norte.pages.dev
 - [x] Repo público confirmado (creado público)
 - [x] Elegir fuentes OFL definitivas: Inter + Fraunces, self-hosted (Paso 2)
 - [x] Gate local probado: token de contraste roto → deploy cancelado; token restaurado → deploy publicado
-- [ ] Definir dirección de arte y nombre final de la marca ficticia
+- [x] Dirección de arte: papel cálido, tinta, latón; Fraunces + Inter
+- [ ] Secciones del plan §20.1 que faltan: galería, testimonios, FAQ (Paso 4)
+- [ ] Fotos con licencia (Unsplash/Pexels) o propias para galería y equipo (Paso 4)
+- [ ] Pipeline de QA completo: `html-validate`, `linkinator`, Lighthouse CI, `axe`, Playwright 360/768/1440 (Paso 5)
 - [ ] Revisar responsive real en móvil (Playwright con viewport 390 px en Paso 5)
 - [ ] Borrar `/kitchen-sink/` al cerrar la fase
 - [ ] Reactivar GitHub Actions cuando se destrabe el billing (cargar `CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID`)

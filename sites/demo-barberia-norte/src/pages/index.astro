@@ -1,5 +1,87 @@
 ---
 import '../styles/global.css';
+import Container from '@template/components/Container.astro';
+import Section from '@template/components/Section.astro';
+import Button from '@template/components/Button.astro';
+import Card from '@template/components/Card.astro';
+import Nav from '@template/components/Nav.astro';
+import Footer from '@template/components/Footer.astro';
+import { site, whatsappUrl } from '../config';
+
+const navLinks = [
+  { label: 'Servicios', href: '#servicios' },
+  { label: 'Equipo', href: '#equipo' },
+  { label: 'El local', href: '#local' },
+  { label: 'Turnos', href: '#turnos' },
+];
+
+const servicios = [
+  {
+    nombre: 'Corte clásico',
+    duracion: '40 min',
+    precio: '$ 15.000',
+    detalle: 'Tijera y máquina, lavado y peinado final.',
+  },
+  {
+    nombre: 'Corte + barba',
+    duracion: '60 min',
+    precio: '$ 22.000',
+    detalle: 'Perfilado de barba a máquina y terminación a navaja.',
+  },
+  {
+    nombre: 'Afeitado a navaja',
+    duracion: '30 min',
+    precio: '$ 12.000',
+    detalle: 'Espuma caliente, dos pasadas y bálsamo.',
+  },
+  {
+    nombre: 'Ritual completo',
+    duracion: '75 min',
+    precio: '$ 30.000',
+    detalle: 'Corte, barba y tratamiento de cuero cabelludo.',
+  },
+];
+
+const equipo = [
+  {
+    iniciales: 'TF',
+    nombre: 'Tomás Ferrer',
+    rol: 'Cortes clásicos y degradados',
+    bio: 'Doce años de oficio. Trabaja rápido y prolijo, sin máquina de más.',
+  },
+  {
+    iniciales: 'JA',
+    nombre: 'Julián Aressi',
+    rol: 'Barba, navaja y perfilado',
+    bio: 'Especialista en afeitado tradicional. Pide toalla caliente y paciencia.',
+  },
+];
+
+const detalles = [
+  { titulo: 'Tres sillones', texto: 'Nunca más de dos personas esperando.' },
+  { titulo: 'Café de la casa', texto: 'Mientras esperás, servido en taza de vidrio.' },
+  { titulo: 'Toalla caliente', texto: 'En cada afeitado, sin excepción.' },
+  { titulo: 'Música baja', texto: 'Se puede hablar. Se puede no hablar.' },
+];
+
+const footerColumns = [
+  {
+    title: 'Barbería',
+    links: [
+      { label: 'Servicios', href: '#servicios' },
+      { label: 'Equipo', href: '#equipo' },
+      { label: 'El local', href: '#local' },
+    ],
+  },
+  {
+    title: 'Contacto',
+    links: [
+      { label: 'WhatsApp', href: whatsappUrl, external: true },
+      { label: site.phoneDisplay, href: `tel:${site.phoneRaw}` },
+      { label: site.addressShort, href: '#turnos' },
+    ],
+  },
+];
 ---
 
 <!doctype html>
@@ -7,26 +89,199 @@ import '../styles/global.css';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex" />
-    <title>Norte · Barbería — verificación de deploy</title>
+    <title>Norte · Barbería | Turnos en el centro de Santa Fe</title>
+    <meta
+      name="description"
+      content="Barbería de oficio en Santa Fe. Corte, barba y afeitado a navaja con turno previo. Pedí tu turno por WhatsApp."
+    />
+    <link rel="canonical" href={site.url} />
+    <meta name="theme-color" content="#f7f2e8" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:title" content="Norte · Barbería | Turnos en Santa Fe" />
+    <meta
+      property="og:description"
+      content="Corte, barba y afeitado a navaja con turno previo. Centro de Santa Fe."
+    />
+    <meta property="og:url" content={site.url} />
   </head>
-  <body class="min-h-dvh bg-paper font-sans text-ink antialiased">
-    <main class="mx-auto flex min-h-dvh max-w-2xl flex-col justify-center gap-6 px-6 py-16">
-      <p class="text-sm font-semibold uppercase tracking-[0.2em] text-brass">
-        Buen Puerto · Estudio Digital
-      </p>
-      <h1 class="font-display text-4xl leading-tight sm:text-5xl">
-        Norte · Barbería
-      </h1>
-      <p class="max-w-prose text-lg text-muted">
-        Página de verificación del Paso 1. Si ves los colores y la tipografía
-        aplicados, Astro y Tailwind están funcionando y el camino de deploy está
-        completo.
-      </p>
-      <div class="h-px w-24 bg-brass"></div>
-      <p class="text-sm text-muted">
-        Se reemplaza por el sitio real en el Paso 3.
-      </p>
+
+  <body class="bg-paper font-sans text-ink antialiased">
+    <Nav
+      brand={site.name}
+      links={navLinks}
+      cta={{ label: 'Pedir turno', href: '#turnos' }}
+      ctaShort="Pedir turno"
+    />
+
+    <main>
+      <Section id="inicio" spacing="loose">
+        <Container>
+          <div class="grid gap-12 lg:grid-cols-[1.3fr_0.7fr] lg:items-end">
+            <div>
+              <p class="text-eyebrow font-semibold uppercase text-brass-deep">
+                Santa Fe · Desde 2016
+              </p>
+              <h1 class="mt-5 max-w-[13ch] font-display text-display">Buen corte, sin apuro.</h1>
+              <p class="mt-6 max-w-prose text-lead text-muted">
+                Tijera, navaja y tiempo. Trabajamos con turno para que nadie espere de pie en la
+                vereda.
+              </p>
+              <div class="mt-9 flex flex-wrap items-center gap-3">
+                <Button href="#turnos" size="lg">Pedir turno</Button>
+                <Button href="#servicios" variant="secondary" size="lg">Ver servicios</Button>
+              </div>
+            </div>
+
+            <dl class="space-y-5 border-t border-line pt-6 lg:border-t-0 lg:border-l lg:pl-8">
+              <div>
+                <dt class="text-eyebrow font-semibold uppercase text-brass-deep">Dónde</dt>
+                <dd class="mt-2 text-sm">{site.address}</dd>
+              </div>
+              <div>
+                <dt class="text-eyebrow font-semibold uppercase text-brass-deep">Horarios</dt>
+                <dd class="mt-2 text-sm">
+                  {site.hours[0].days} · {site.hours[0].time}
+                </dd>
+              </div>
+              <div>
+                <dt class="text-eyebrow font-semibold uppercase text-brass-deep">Turnos</dt>
+                <dd class="mt-2 text-sm">{site.phoneDisplay}</dd>
+              </div>
+            </dl>
+          </div>
+        </Container>
+      </Section>
+
+      <Section id="servicios" tone="sand">
+        <Container>
+          <p class="text-eyebrow font-semibold uppercase text-brass-deep">Servicios</p>
+          <h2 class="mt-4 font-display text-title">Lo que hacemos</h2>
+          <p class="mt-4 max-w-prose text-muted">
+            Cuatro servicios, sin vueltas. Todo incluye lavado y terminación.
+          </p>
+
+          <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {servicios.map((servicio) => (
+              <Card class="flex h-full flex-col justify-between gap-8">
+                <div>
+                  <p class="text-eyebrow font-semibold uppercase text-brass-deep">
+                    {servicio.duracion}
+                  </p>
+                  <h3 class="mt-3 font-display text-2xl">{servicio.nombre}</h3>
+                  <p class="mt-2 text-sm text-muted">{servicio.detalle}</p>
+                </div>
+                <p class="font-display text-xl">{servicio.precio}</p>
+              </Card>
+            ))}
+          </div>
+        </Container>
+      </Section>
+
+      <Section id="equipo">
+        <Container>
+          <p class="text-eyebrow font-semibold uppercase text-brass-deep">Equipo</p>
+          <h2 class="mt-4 font-display text-title">Quiénes cortan</h2>
+
+          <div class="mt-10 grid gap-5 md:grid-cols-2">
+            {equipo.map((persona) => (
+              <Card class="flex h-full flex-col gap-6 sm:flex-row sm:items-start">
+                <p
+                  class="flex size-16 shrink-0 items-center justify-center rounded-full border border-brass-deep/40 font-display text-xl text-brass-deep"
+                  aria-hidden="true"
+                >
+                  {persona.iniciales}
+                </p>
+                <div>
+                  <h3 class="font-display text-2xl">{persona.nombre}</h3>
+                  <p class="mt-1 text-sm font-semibold text-brass-deep">{persona.rol}</p>
+                  <p class="mt-3 text-sm text-muted">{persona.bio}</p>
+                </div>
+              </Card>
+            ))}
+          </div>
+        </Container>
+      </Section>
+
+      <Section id="local" tone="ink">
+        <Container>
+          <div class="grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16">
+            <div>
+              <p class="text-eyebrow font-semibold uppercase text-brass">El local</p>
+              <h2 class="mt-4 font-display text-title">Un lugar para esperar sin apuro.</h2>
+              <p class="mt-6 max-w-prose text-paper/75">
+                Estamos a media cuadra de la peatonal, en planta baja, con la puerta abierta. No hay
+                sala de espera con televisor: hay una mesa, sillas y café.
+              </p>
+              <p class="mt-4 max-w-prose text-paper/75">
+                Cada turno tiene su hora. Si llegás cinco minutos antes, alcanza.
+              </p>
+            </div>
+
+            <ul class="grid gap-6 sm:grid-cols-2">
+              {detalles.map((detalle, i) => (
+                <li class="border-t border-paper/15 pt-4">
+                  <p class="font-display text-sm text-brass">{String(i + 1).padStart(2, '0')}</p>
+                  <p class="mt-2 font-semibold">{detalle.titulo}</p>
+                  <p class="mt-1 text-sm text-paper/70">{detalle.texto}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Container>
+      </Section>
+
+      <Section id="turnos" tone="sand">
+        <Container>
+          <div class="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+            <div>
+              <p class="text-eyebrow font-semibold uppercase text-brass-deep">Turnos</p>
+              <h2 class="mt-4 font-display text-title">Pedí tu turno por WhatsApp.</h2>
+              <p class="mt-5 max-w-prose text-muted">
+                Contestamos dentro del horario del local. Si no podés venir, avisá con dos horas de
+                anticipación y liberamos el lugar para otro.
+              </p>
+              <div class="mt-8 flex flex-wrap items-center gap-3">
+                <Button href={whatsappUrl} external size="lg">Escribir por WhatsApp</Button>
+                <Button href={`tel:${site.phoneRaw}`} variant="secondary" size="lg">
+                  {site.phoneDisplay}
+                </Button>
+              </div>
+              <p class="mt-5 text-xs text-muted">
+                Número de demostración: se reemplaza por el del negocio al publicar.
+              </p>
+            </div>
+
+            <dl class="space-y-5 border-t border-line pt-6 lg:border-t-0 lg:border-l lg:pl-8">
+              <div>
+                <dt class="text-eyebrow font-semibold uppercase text-brass-deep">Horarios</dt>
+                {site.hours.map((horario) => (
+                  <dd class="mt-2 flex items-baseline justify-between gap-4 text-sm">
+                    <span>{horario.days}</span>
+                    <span class="text-muted">{horario.time}</span>
+                  </dd>
+                ))}
+              </div>
+              <div>
+                <dt class="text-eyebrow font-semibold uppercase text-brass-deep">Dirección</dt>
+                <dd class="mt-2 text-sm">{site.address}</dd>
+              </div>
+              <div>
+                <dt class="text-eyebrow font-semibold uppercase text-brass-deep">Forma de pago</dt>
+                <dd class="mt-2 text-sm">Efectivo y transferencia.</dd>
+              </div>
+            </dl>
+          </div>
+        </Container>
+      </Section>
     </main>
+
+    <Footer
+      brand={site.name}
+      tagline={site.tagline}
+      columns={footerColumns}
+      legal="© 2026 Norte · Barbería"
+      note="Sitio de demostración — Buen Puerto · Estudio Digital"
+    />
   </body>
 </html>

@@ -3,9 +3,11 @@ interface Props {
   href?: string;
   variant?: 'primary' | 'secondary' | 'ghost';
   tone?: 'light' | 'dark';
-  size?: 'md' | 'lg';
+  size?: 'sm' | 'md' | 'lg' | 'compact';
   type?: 'button' | 'submit';
   external?: boolean;
+  /** Nombre accesible cuando el contenido visible se parte en versiones responsive. */
+  ariaLabel?: string;
   class?: string;
 }
 
@@ -16,6 +18,7 @@ const {
   size = 'md',
   type = 'button',
   external = false,
+  ariaLabel,
   class: className = '',
 } = Astro.props;
 
@@ -41,8 +44,11 @@ const variants = {
 };
 
 const sizes = {
+  sm: 'px-3 py-2 text-xs',
   md: 'px-5 py-3 text-sm',
   lg: 'px-7 py-4 text-base',
+  // CTA de cabecera: chico en móvil, tamaño normal desde md.
+  compact: 'px-3 py-2 text-xs md:px-5 md:py-3 md:text-sm',
 };
 
 const classes = [base, variants[variant], sizes[size], className];
@@ -52,13 +58,14 @@ const classes = [base, variants[variant], sizes[size], className];
   <a
     href={href}
     class:list={classes}
+    aria-label={ariaLabel}
     target={external ? '_blank' : undefined}
     rel={external ? 'noopener noreferrer' : undefined}
   >
     <slot />
   </a>
 ) : (
-  <button type={type} class:list={classes}>
+  <button type={type} class:list={classes} aria-label={ariaLabel}>
     <slot />
   </button>
 )}

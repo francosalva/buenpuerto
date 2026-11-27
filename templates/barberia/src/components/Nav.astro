@@ -11,14 +11,18 @@ interface Props {
   brand: string;
   links: NavLink[];
   cta?: NavLink;
+  /** Texto corto del CTA en móvil. Por defecto usa el mismo label. */
+  ctaShort?: string;
 }
 
-const { brand, links, cta } = Astro.props;
+const { brand, links, cta, ctaShort = cta?.label } = Astro.props;
 ---
 
 <header class="sticky top-0 z-50 border-b border-line/70 bg-paper/95 backdrop-blur">
-  <Container class="flex h-16 items-center justify-between gap-6">
-    <a href="#inicio" class="font-display text-lg font-semibold tracking-tight">{brand}</a>
+  <Container class="flex h-16 items-center justify-between gap-4">
+    <a href="#inicio" class="font-display text-base font-semibold tracking-tight sm:text-lg">
+      {brand}
+    </a>
 
     <nav class="hidden items-center gap-7 md:flex" aria-label="Principal">
       {links.map((link) => (
@@ -28,30 +32,34 @@ const { brand, links, cta } = Astro.props;
       ))}
     </nav>
 
-    {cta && (
-      <div class="hidden md:block">
-        <Button href={cta.href}>{cta.label}</Button>
-      </div>
-    )}
+    <div class="flex items-center gap-2">
+      {cta && (
+        <Button href={cta.href} size="compact" ariaLabel={cta.label}>
+          {ctaShort !== cta.label ? (
+            <>
+              <span class="md:hidden" aria-hidden="true">{ctaShort}</span>
+              <span class="hidden md:inline" aria-hidden="true">{cta.label}</span>
+            </>
+          ) : (
+            cta.label
+          )}
+        </Button>
+      )}
 
-    <details class="relative md:hidden">
-      <summary
-        class="cursor-pointer list-none border border-ink/60 px-3 py-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass-deep [&::-webkit-details-marker]:hidden"
-      >
-        Menú
-      </summary>
-      <div class="absolute right-0 mt-2 flex w-56 flex-col gap-1 border border-line bg-paper p-4 shadow-card">
-        {links.map((link) => (
-          <a href={link.href} class="px-2 py-2 text-sm text-muted hover:text-ink">
-            {link.label}
-          </a>
-        ))}
-        {cta && (
-          <Button href={cta.href} class="mt-2">
-            {cta.label}
-          </Button>
-        )}
-      </div>
-    </details>
+      <details class="relative md:hidden">
+        <summary
+          class="cursor-pointer list-none border border-ink/60 px-3 py-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass-deep [&::-webkit-details-marker]:hidden"
+        >
+          Menú
+        </summary>
+        <div class="absolute right-0 mt-2 flex w-56 flex-col gap-1 border border-line bg-paper p-4 shadow-card">
+          {links.map((link) => (
+            <a href={link.href} class="px-2 py-2 text-sm text-muted hover:text-ink">
+              {link.label}
+            </a>
+          ))}
+        </div>
+      </details>
+    </div>
   </Container>
 </header>
